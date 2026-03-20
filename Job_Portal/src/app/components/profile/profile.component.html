@@ -1,0 +1,123 @@
+<div class="profile-container">
+  <h1>👤 My Profile</h1>
+  <p class="subtitle">Manage your account settings</p>
+
+  <div class="profile-grid">
+
+    <!-- ✅ Left Column -->
+    <div class="left-column">
+
+      <!-- User Info Card -->
+      <div class="info-card">
+        <div class="avatar">
+          {{ user.name?.charAt(0)?.toUpperCase() }}
+        </div>
+        <h2>{{ user.name }}</h2>
+        <p class="email">{{ user.email }}</p>
+        <span class="role-badge" [class.admin]="user.role === 'admin'">
+          {{ user.role === 'admin' ? '👑 Admin' : '👤 User' }}
+        </span>
+        <p class="joined">
+          Joined: {{ user.created_at | date: 'mediumDate' }}
+        </p>
+      </div>
+
+      <!-- Stats Card -->
+      <div class="stats-card">
+        <h3>📊 My Statistics</h3>
+        <div class="stat-item">
+          <span class="stat-label">Total Applications</span>
+          <span class="stat-value total">{{ totalApplications }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Applied</span>
+          <span class="stat-value applied">{{ totalApplied }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Interview</span>
+          <span class="stat-value interview">{{ totalInterview }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Offer</span>
+          <span class="stat-value offer">{{ totalOffer }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Rejected</span>
+          <span class="stat-value rejected">{{ totalRejected }}</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ✅ Right Column -->
+    <div class="right-column">
+
+      <!-- Update Name Form -->
+      <div class="form-card">
+        <h3>✏️ Update Profile</h3>
+        <form [formGroup]="profileForm" (ngSubmit)="updateProfile()">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" formControlName="name"
+              placeholder="Enter your name" />
+            <span class="error"
+              *ngIf="profileForm.get('name')?.invalid &&
+              profileForm.get('name')?.touched">
+              Name is required
+            </span>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" [value]="user.email" disabled />
+          </div>
+          <button type="submit" class="btn-submit"
+            [disabled]="profileForm.invalid">
+            Update Profile
+          </button>
+        </form>
+      </div>
+
+      <!-- Change Password Form -->
+      <div class="form-card">
+        <h3>🔒 Change Password</h3>
+        <form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+          <div class="form-group">
+            <label>Current Password</label>
+            <input type="password" formControlName="currentPassword"
+              placeholder="Enter current password" />
+            <span class="error"
+              *ngIf="passwordForm.get('currentPassword')?.invalid &&
+              passwordForm.get('currentPassword')?.touched">
+              Current password is required
+            </span>
+          </div>
+          <div class="form-group">
+            <label>New Password</label>
+            <input type="password" formControlName="newPassword"
+              placeholder="Min 6 characters" />
+            <span class="error"
+              *ngIf="passwordForm.get('newPassword')?.invalid &&
+              passwordForm.get('newPassword')?.touched">
+              Password must be at least 6 characters
+            </span>
+          </div>
+          <div class="form-group">
+            <label>Confirm New Password</label>
+            <input type="password" formControlName="confirmPassword"
+              placeholder="Confirm new password" />
+            <span class="error"
+              *ngIf="passwordForm.get('confirmPassword')?.invalid &&
+              passwordForm.get('confirmPassword')?.touched">
+              Please confirm your password
+            </span>
+          </div>
+          <button type="submit" class="btn-password"
+            [disabled]="passwordForm.invalid">
+            Change Password
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>

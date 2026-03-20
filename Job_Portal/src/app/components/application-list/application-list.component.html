@@ -1,0 +1,94 @@
+<div class="list-container">
+  <div class="list-header">
+    <h1>📋 Job Applications</h1>
+    <div class="header-actions">
+      <button class="btn-excel" (click)="exportToExcel()">
+        📊 Export Excel
+      </button>
+      <button class="btn-pdf" (click)="exportToPDF()">
+        📄 Export PDF
+      </button>
+      <button class="btn-add" (click)="addNew()">
+        + Add New
+      </button>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <input
+      type="text"
+      [(ngModel)]="searchQuery"
+      (input)="onSearch()"
+      placeholder="🔍 Search by company or position..."
+    />
+    <button class="btn-clear" *ngIf="searchQuery"
+      (click)="searchQuery=''; onSearch()">
+      ✖ Clear
+    </button>
+  </div>
+
+  <!-- Filter Buttons -->
+  <div class="filters">
+    <button
+      *ngFor="let s of statuses"
+      [class]="'filter-btn ' + s.toLowerCase()"
+      [class.active]="selectedStatus === s"
+      (click)="filterByStatus(s)">
+      {{ s }}
+    </button>
+  </div>
+
+  <!-- Applications Table -->
+  <div class="table-wrapper">
+    <table *ngIf="filteredApplications.length > 0; else noData">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Company</th>
+          <th>Position</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th>Interview Stage</th>
+          <th>Interview Date</th>
+          <th>Interview Time</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let app of filteredApplications; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ app.company }}</td>
+          <td>{{ app.position }}</td>
+          <td>
+            <span [class]="'badge ' + app.status.toLowerCase()">
+              {{ app.status }}
+            </span>
+          </td>
+          <td>{{ app.date | date: 'mediumDate' }}</td>
+          <td>{{ app.interview_stage || '-' }}</td>
+          <td>{{ app.interview_date ? (app.interview_date | date: 'mediumDate') : '-' }}</td>
+          <td>{{ app.interview_time || '-' }}</td>
+          <td class="actions">
+            <button class="btn-edit" (click)="editApplication(app.id!)">
+              ✏️ Edit
+            </button>
+            <button class="btn-delete" (click)="deleteApplication(app.id!)">
+              🗑️ Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- No Data Message -->
+    <ng-template #noData>
+      <div class="no-data">
+        <p>😔 No applications found!</p>
+        <button class="btn-add" (click)="addNew()">
+          + Add New Application
+        </button>
+      </div>
+    </ng-template>
+  </div>
+</div>

@@ -1,0 +1,152 @@
+.admin-users {
+  .admin-header {
+    margin-bottom: 30px;
+
+    h1 {
+      font-size: 28px;
+      color: var(--text-color);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: var(--subtitle-color);
+      font-size: 15px;
+    }
+  }
+
+  .table-wrapper {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+
+      thead {
+        background: linear-gradient(135deg, #8e44ad, #6c3483);
+
+        th {
+          padding: 14px 16px;
+          text-align: left;
+          font-size: 13px;
+          font-weight: 600;
+          color: white;
+          white-space: nowrap;
+          letter-spacing: 0.3px;
+        }
+      }
+
+      tbody tr {
+        border-bottom: 1px solid var(--border-color);
+        transition: background 0.15s ease;
+
+        &:last-child { border-bottom: none; }
+        &:nth-child(even) { background: rgba(0, 0, 0, 0.02); }
+        &:hover { background: var(--table-hover) !important; }
+
+        td {
+          padding: 13px 16px;
+          font-size: 14px;
+          color: var(--text-color);
+          white-space: nowrap;
+        }
+      }
+    }
+
+    .role-badge {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: white;
+
+      &.admin { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+      &.user  { background: linear-gradient(135deg, #3498db, #2980b9); }
+    }
+
+    .app-count {
+      background: rgba(52, 152, 219, 0.1);
+      color: #3498db;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid rgba(52, 152, 219, 0.2);
+    }
+
+    .actions {
+      .btn-delete {
+        background: rgba(231, 76, 60, 0.12);
+        color: #e74c3c;
+        border: 1px solid rgba(231, 76, 60, 0.3);
+        padding: 6px 14px;
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+
+        &:hover:not(:disabled) {
+          background: #e74c3c;
+          color: white;
+          transform: translateY(-1px);
+        }
+
+        &:disabled {
+          opacity: 0.4;
+          cursor: not-allowed;
+        }
+      }
+    }
+
+    .no-data {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--subtitle-color);
+      font-size: 16px;
+    }
+  }
+}
+
+// ── Mobile card view ────────────────────────────────
+@media (max-width: 576px) {
+  .admin-users {
+    .table-wrapper {
+      table thead { display: none; }
+
+      table tbody tr {
+        display: block;
+        margin: 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+        td {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 10px 14px;
+          border-bottom: 1px solid var(--border-color);
+          white-space: normal;
+
+          &:last-child { border-bottom: none; }
+
+          &::before {
+            content: attr(data-label);
+            font-weight: 600;
+            font-size: 12px;
+            color: var(--subtitle-color);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            flex-shrink: 0;
+            margin-right: 10px;
+          }
+        }
+      }
+    }
+  }
+}

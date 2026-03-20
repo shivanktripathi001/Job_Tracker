@@ -1,0 +1,54 @@
+<div class="admin-users">
+  <div class="admin-header">
+    <h1>👥 Manage Users</h1>
+    <p class="subtitle">All registered users in the system</p>
+  </div>
+
+  <div class="table-wrapper">
+    <table *ngIf="users.length > 0; else noData">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Applications</th>
+          <th>Joined</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>
+            <span [class]="'role-badge ' + user.role">
+              {{ user.role === 'admin' ? '👑 Admin' : '👤 User' }}
+            </span>
+          </td>
+          <td>
+            <span class="app-count">
+              {{ user.totalApplications }}
+            </span>
+          </td>
+          <td>{{ user.created_at | date: 'mediumDate' }}</td>
+          <td class="actions">
+            <button
+              class="btn-delete"
+              (click)="deleteUser(user.id)"
+              [disabled]="user.role === 'admin'">
+              🗑️ Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #noData>
+      <div class="no-data">
+        <p>😔 No users found!</p>
+      </div>
+    </ng-template>
+  </div>
+</div>

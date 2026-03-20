@@ -1,0 +1,33 @@
+<nav *ngIf="authService.isLoggedIn()">
+  <div class="nav-brand">🗂️ Job Tracker</div>
+  <div class="nav-links">
+    <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/applications" routerLinkActive="active">Applications</a>
+    <a routerLink="/add" routerLinkActive="active">+ Add Job</a>
+
+    <!-- Admin link only for admin users -->
+    <a routerLink="/admin/dashboard"
+      routerLinkActive="active"
+      *ngIf="authService.getUser().role === 'admin'">
+      👑 Admin
+    </a>
+
+    <!-- ✅ Profile Link -->
+    <a routerLink="/profile" routerLinkActive="active">
+      👤 {{ authService.getUser().name }}
+    </a>
+
+    <!-- Dark Mode Toggle -->
+    <button class="btn-theme" (click)="themeService.toggleTheme()">
+      {{ themeService.isDarkMode() ? '☀️ Light' : '🌙 Dark' }}
+    </button>
+
+    <button class="btn-logout" (click)="logout()">Logout</button>
+  </div>
+</nav>
+
+<div class="container">
+  <router-outlet></router-outlet>
+</div>
+
+<app-toast></app-toast>

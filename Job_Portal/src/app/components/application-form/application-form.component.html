@@ -1,0 +1,74 @@
+<div class="form-container">
+  <h1>{{ isEditMode ? '✏️ Edit Application' : '➕ Add New Application' }}</h1>
+
+  <form [formGroup]="appForm" (ngSubmit)="onSubmit()">
+
+    <div class="form-group">
+      <label>Company Name *</label>
+      <input type="text" formControlName="company" placeholder="e.g. Google" />
+      <span class="error"
+        *ngIf="appForm.get('company')?.invalid && appForm.get('company')?.touched">
+        Company name is required
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label>Position *</label>
+      <input type="text" formControlName="position" placeholder="e.g. Frontend Developer" />
+      <span class="error"
+        *ngIf="appForm.get('position')?.invalid && appForm.get('position')?.touched">
+        Position is required
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label>Status *</label>
+      <select formControlName="status">
+        <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Date *</label>
+      <input type="date" formControlName="date" />
+      <span class="error"
+        *ngIf="appForm.get('date')?.invalid && appForm.get('date')?.touched">
+        Date is required
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label>Interview Stage</label>
+      <input type="text" formControlName="interview_stage"
+        placeholder="e.g. HR Round, Technical Round" />
+    </div>
+
+    <!-- ✅ New Interview Date Field -->
+    <div class="form-group">
+      <label>Interview Date</label>
+      <input type="date" formControlName="interview_date" />
+    </div>
+
+    <!-- ✅ New Interview Time Field -->
+    <div class="form-group">
+      <label>Interview Time</label>
+      <input type="time" formControlName="interview_time" />
+    </div>
+
+    <div class="form-group">
+      <label>Notes</label>
+      <textarea formControlName="notes"
+        placeholder="Any additional notes..."></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-submit" [disabled]="appForm.invalid">
+        {{ isEditMode ? 'Update Application' : 'Add Application' }}
+      </button>
+      <button type="button" class="btn-cancel" (click)="onCancel()">
+        Cancel
+      </button>
+    </div>
+
+  </form>
+</div>

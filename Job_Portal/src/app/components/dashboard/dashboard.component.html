@@ -1,0 +1,110 @@
+<div class="dashboard">
+  <h1>📊 Dashboard</h1>
+  <p class="subtitle">Your job application summary</p>
+
+  <!-- Stats Cards -->
+  <div class="cards">
+    <div class="card total">
+      <div class="card-icon">📋</div>
+      <div class="card-info">
+        <h2>{{ totalApplications }}</h2>
+        <p>Total Applications</p>
+      </div>
+    </div>
+
+    <div class="card applied">
+      <div class="card-icon">📨</div>
+      <div class="card-info">
+        <h2>{{ totalApplied }}</h2>
+        <p>Applied</p>
+      </div>
+    </div>
+
+    <div class="card interview">
+      <div class="card-icon">🎯</div>
+      <div class="card-info">
+        <h2>{{ totalInterview }}</h2>
+        <p>Interview</p>
+      </div>
+    </div>
+
+    <div class="card offer">
+      <div class="card-icon">🎉</div>
+      <div class="card-info">
+        <h2>{{ totalOffer }}</h2>
+        <p>Offer</p>
+      </div>
+    </div>
+
+    <div class="card rejected">
+      <div class="card-icon">❌</div>
+      <div class="card-info">
+        <h2>{{ totalRejected }}</h2>
+        <p>Rejected</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Upcoming Interviews Section -->
+  <div class="upcoming">
+    <h2>📅 Upcoming Interviews</h2>
+
+    <div *ngIf="upcomingInterviews.length > 0; else noInterviews">
+      <div class="interview-card"
+        *ngFor="let app of upcomingInterviews"
+        [class.today]="isToday(app.interview_date!)"
+        [class.tomorrow]="isTomorrow(app.interview_date!)">
+
+        <div class="interview-left">
+          <h3>{{ app.company }}</h3>
+          <p>{{ app.position }}</p>
+          <span class="stage">{{ app.interview_stage || 'Interview' }}</span>
+        </div>
+
+        <div class="interview-right">
+          <div class="date">
+            📅 {{ app.interview_date | date: 'mediumDate' }}
+          </div>
+          <div class="time" *ngIf="app.interview_time">
+            🕐 {{ app.interview_time }}
+          </div>
+          <span class="badge today-badge" *ngIf="isToday(app.interview_date!)">
+            Today!
+          </span>
+          <span class="badge tomorrow-badge" *ngIf="isTomorrow(app.interview_date!)">
+            Tomorrow!
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+    <ng-template #noInterviews>
+      <div class="no-interviews">
+        <p>😊 No upcoming interviews scheduled</p>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="charts">
+    <div class="chart-box">
+      <h2>📊 Applications by Status</h2>
+      <canvas baseChart
+        [data]="pieChartData"
+        [options]="pieChartOptions"
+        type="pie">
+      </canvas>
+    </div>
+
+    <div class="chart-box">
+      <h2>📈 Applications Count</h2>
+      <canvas baseChart
+        [data]="barChartData"
+        [options]="barChartOptions"
+        type="bar">
+      </canvas>
+    </div>
+  </div>
+
+</div>

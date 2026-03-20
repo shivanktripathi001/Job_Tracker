@@ -1,0 +1,137 @@
+.admin-dashboard {
+  .admin-header {
+    margin-bottom: 30px;
+
+    h1 {
+      font-size: 28px;
+      color: var(--text-color);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: var(--subtitle-color);
+      font-size: 15px;
+    }
+  }
+
+  // ── Stats Cards ──────────────────────────────────
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 36px;
+
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px;
+      border-radius: 12px;
+      color: white;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .card-icon {
+        font-size: 32px;
+        flex-shrink: 0;
+      }
+
+      .card-info {
+        h2 {
+          font-size: 28px;
+          font-weight: 700;
+          line-height: 1;
+          margin-bottom: 4px;
+          color: white !important;
+        }
+
+        p {
+          font-size: 13px;
+          opacity: 0.9;
+          color: white !important;
+        }
+      }
+
+      &.users     { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+      &.total     { background: linear-gradient(135deg, #2c3e50, #1a252f); }
+      &.applied   { background: linear-gradient(135deg, #3498db, #2980b9); }
+      &.interview { background: linear-gradient(135deg, #f39c12, #d68910); }
+      &.offer     { background: linear-gradient(135deg, #27ae60, #1e8449); }
+      &.rejected  { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+      &.success   { background: linear-gradient(135deg, #16a085, #0e7a65); }
+    }
+  }
+
+  // ── Quick Links ──────────────────────────────────
+  .quick-links {
+    h2 {
+      font-size: 20px;
+      color: var(--text-color);
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+
+      .link-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        background: var(--card-bg);
+        padding: 22px;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        text-decoration: none;
+        color: var(--text-color);
+        border: 1px solid var(--border-color);
+        border-left: 4px solid #3498db;
+        transition: all 0.2s ease;
+
+        &:hover {
+          transform: translateX(4px);
+          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+          border-left-color: #2980b9;
+        }
+
+        .link-icon { font-size: 28px; flex-shrink: 0; }
+
+        .link-text {
+          font-size: 15px;
+          font-weight: 600;
+          flex: 1;
+          color: var(--text-color);
+        }
+
+        .link-arrow {
+          font-size: 18px;
+          color: #3498db;
+          flex-shrink: 0;
+        }
+      }
+    }
+  }
+}
+
+// ── Tablet ───────────────────────────────────────────
+@media (max-width: 768px) {
+  .admin-dashboard {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .quick-links .links { grid-template-columns: 1fr; }
+  }
+}
+
+// ── Mobile ───────────────────────────────────────────
+@media (max-width: 576px) {
+  .admin-dashboard {
+    .cards { grid-template-columns: 1fr; }
+  }
+}

@@ -1,0 +1,84 @@
+/* You can add global styles to this file, and also import other style files */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+:root {
+  --bg-color: #f0f2f5;
+  --card-bg: #ffffff;
+  --text-color: #2c3e50;
+  --border-color: #ddd;
+  --input-bg: #ffffff;
+  --table-hover: #f8f9fa;
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  --subtitle-color: #7f8c8d;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+body.dark-mode {
+  --bg-color: #1a1a2e;
+  --card-bg: #16213e;
+  --text-color: #ecf0f1;
+  --border-color: #444;
+  --input-bg: #0f3460;
+  --table-hover: #0f3460;
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  --subtitle-color: #bdc3c7;
+
+  background-color: var(--bg-color);
+  color: var(--text-color);
+
+  nav {
+    background-color: #0f3460;
+  }
+
+  .container {
+    background-color: var(--bg-color);
+  }
+
+  .table-wrapper,
+  .chart-box,
+  .auth-box,
+  .form-container form,
+  .interview-card,
+  .no-interviews,
+  .link-card {
+    background-color: var(--card-bg) !important;
+    color: var(--text-color) !important;
+  }
+
+  input, select, textarea {
+    background-color: var(--input-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--border-color) !important;
+  }
+
+  tbody tr {
+    border-color: var(--border-color) !important;
+
+    &:hover {
+      background-color: var(--table-hover) !important;
+    }
+
+    td {
+      color: var(--text-color) !important;
+    }
+  }
+
+  h1, h2, h3, p, label, span {
+    color: var(--text-color) !important;
+  }
+
+  .subtitle {
+    color: var(--subtitle-color) !important;
+  }
+}

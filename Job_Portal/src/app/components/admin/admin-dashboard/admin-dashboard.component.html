@@ -1,0 +1,82 @@
+<div class="admin-dashboard">
+  <div class="admin-header">
+    <h1>👑 Admin Dashboard</h1>
+    <p class="subtitle">System wide statistics and management</p>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="cards">
+    <div class="card users">
+      <div class="card-icon">👥</div>
+      <div class="card-info">
+        <h2>{{ totalUsers }}</h2>
+        <p>Total Users</p>
+      </div>
+    </div>
+
+    <div class="card total">
+      <div class="card-icon">📋</div>
+      <div class="card-info">
+        <h2>{{ totalApplications }}</h2>
+        <p>Total Applications</p>
+      </div>
+    </div>
+
+    <div class="card applied">
+      <div class="card-icon">📨</div>
+      <div class="card-info">
+        <h2>{{ totalApplied }}</h2>
+        <p>Applied</p>
+      </div>
+    </div>
+
+    <div class="card interview">
+      <div class="card-icon">🎯</div>
+      <div class="card-info">
+        <h2>{{ totalInterview }}</h2>
+        <p>Interview</p>
+      </div>
+    </div>
+
+    <div class="card offer">
+      <div class="card-icon">🎉</div>
+      <div class="card-info">
+        <h2>{{ totalOffer }}</h2>
+        <p>Offer</p>
+      </div>
+    </div>
+
+    <div class="card rejected">
+      <div class="card-icon">❌</div>
+      <div class="card-info">
+        <h2>{{ totalRejected }}</h2>
+        <p>Rejected</p>
+      </div>
+    </div>
+
+    <div class="card success">
+      <div class="card-icon">🏆</div>
+      <div class="card-info">
+        <h2>{{ successRate }}%</h2>
+        <p>Success Rate</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Links -->
+  <div class="quick-links">
+    <h2>⚡ Quick Actions</h2>
+    <div class="links">
+      <a routerLink="/admin/users" class="link-card">
+        <span class="link-icon">👥</span>
+        <span class="link-text">Manage Users</span>
+        <span class="link-arrow">→</span>
+      </a>
+      <a routerLink="/admin/applications" class="link-card">
+        <span class="link-icon">📋</span>
+        <span class="link-text">View All Applications</span>
+        <span class="link-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</div>
